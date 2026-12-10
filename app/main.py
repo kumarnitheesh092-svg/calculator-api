@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 # imports of routers go here, one per feature
+from app.api.routes import addition
 
 app = FastAPI(
     title="Calculator API",
@@ -11,6 +12,7 @@ app = FastAPI(
 PREFIX = "/api/v1"
 
 # include_router lines go here, one per feature
+app.include_router(addition.router, prefix=PREFIX)
 
 
 @app.get("/", tags=["health"])
