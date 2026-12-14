@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    image: calculator-api:latest
+    container_name: calculator-api
+    ports:
+      - "8030:8030"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8030/')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
